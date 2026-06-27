@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR YURI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb; --surface: #ffffff; --surface2: #f0f2f8;
+      --border: #e4e8f0; --border2: #d0d6e8;
+      --accent: #2563eb; --accent2: #1d4ed8; --accent-light: #eff6ff;
+      --text: #0f172a; --text2: #475569; --text3: #94a3b8;
+      --green: #16a34a; --green-bg: #f0fdf4;
+      --red: #dc2626; --red-bg: #fef2f2;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .header { background: #fff; border-bottom: 1px solid var(--border); height: 60px; display: flex; align-items: center; padding: 0 1.5rem; box-shadow: var(--shadow); }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); }
+    .logo span { color: var(--accent); }
+
+    .main { max-width: 600px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .page-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .page-sub { font-size: 14px; color: var(--text2); margin-bottom: 2rem; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+    .card-header { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); letter-spacing: 0.8px; text-transform: uppercase; }
+
+    .stats { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; flex: 1; text-align: center; box-shadow: var(--shadow); }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+    .welcome-band { background: linear-gradient(135deg, var(--accent) 0%, #3b82f6 100%); border-radius: 14px; padding: 2rem 2.5rem; margin-bottom: 1.5rem; color: #fff; position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(37,99,235,0.3); }
+    .welcome-band::after { content: 'MR YURI'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: rgba(255,255,255,0.08); pointer-events: none; white-space: nowrap; }
+    .welcome-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .welcome-sub { font-size: 14px; opacity: 0.8; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text2); font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; transition: all 0.18s; box-shadow: var(--shadow); }
+    .btn:hover { background: var(--surface2); color: var(--text); }
+    .btn-accent { background: var(--accent); border-color: var(--accent2); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.25); font-weight: 600; }
+    .btn-accent:hover { background: var(--accent2); color: #fff; }
+
+    .status { font-size: 13px; color: var(--text3); margin-top: 0.75rem; min-height: 18px; }
+    .status.ok { color: var(--green); }
+    .status.err { color: var(--red); }
+
+    .resultado-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-top: 1rem; font-size: 15px; line-height: 1.8; word-break: break-word; display: none; color: var(--text); }
+    .resultado-copy { font-size: 12px; color: var(--green); margin-top: 8px; display: none; font-weight: 500; }
+
+    .free-tag { font-size: 10px; background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; border-radius: 99px; padding: 2px 7px; font-weight: 700; margin-left: 6px; }
+
+    .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .home-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1.25rem; cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow); }
+    .home-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.12); }
+    .home-card-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 0.9rem; color: var(--accent); border: 1px solid #bfdbfe; }
+    .home-card-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); }
+
+    .slot-btn { padding: 10px 20px; border-radius: 8px; border: 2px solid var(--border); background: var(--surface2); color: var(--text2); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .slot-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .slot-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  </style>
+<div class="header">
+  <div class="logo">MR <span>YURI</span></div>
+</div>
+
+<div class="main">
+  <div class="welcome-band">
+    <div class="welcome-title">Bem-vindo!</div>
+    <div class="welcome-sub">Baixe fotos e use hashtags religiosas</div>
+  </div>
+
+  <div class="home-grid" style="margin-bottom:1.5rem;">
+    <div class="home-card" onclick="mostrarSecao('download')">
+      <div class="home-card-icon">&#8681;</div>
+      <div class="home-card-title">Download <span class="free-tag">FREE</span></div>
+    </div>
+    <div class="home-card" onclick="mostrarSecao('hashtags')">
+      <div class="home-card-icon">#</div>
+      <div class="home-card-title">Hashtags <span class="free-tag">FREE</span></div>
+    </div>
+    <div class="home-card" onclick="mostrarSecao('bio')">
+      <div class="home-card-icon">&#9998;</div>
+      <div class="home-card-title">Biografia <span class="free-tag">FREE</span></div>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div id="secao-download" style="display:none;">
+    <div class="page-title">Download</div>
+    <div class="page-sub">Baixa todas as fotos de um slot aleatório e remove o slot.</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="cnt-slots">0</div>
+        <div class="stat-label">Slots disponíveis</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Download Rápido</div>
+      <button class="btn btn-accent" onclick="baixarAleatorio()">Baixar e Limpar</button>
+      <div class="status" id="dl-status"></div>
+    </div>
+  </div>
+
+  <!-- HASHTAGS -->
+  <div id="secao-hashtags" style="display:none;">
+    <div class="page-title">Hashtags</div>
+    <div class="page-sub">Gera 3 hashtags aleatórias via IA.</div>
+    <div class="card">
+      <div class="card-header">Gerador de hashtags</div>
+      <button class="btn" style="background:#f5f3ff;border-color:#ddd6fe;color:#7c3aed;" onclick="gerarHashtags()">Gerar hashtags</button>
+      <div class="resultado-box" id="hashtag-result"></div>
+      <div class="resultado-copy" id="hashtag-status"></div>
+    </div>
+  </div>
+
+  <!-- BIO -->
+  <div id="secao-bio" style="display:none;">
+    <div class="page-title">Biografia</div>
+    <div class="page-sub">Gera uma bio aleatória via IA.</div>
+    <div class="card">
+      <div class="card-header">Gerador de biografia</div>
+      <button class="btn" style="background:#fffbeb;border-color:#fde68a;color:#d97706;" onclick="gerarBio()">Gerar biografia</button>
+      <div class="resultado-box" id="bio-result"></div>
+      <div class="resultado-copy" id="bio-status"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC44VG2AUFPuLhLDrH66MLnsaediLfI7yI",
+  authDomain: "cursomryuri.firebaseapp.com",
+  projectId: "cursomryuri",
+  storageBucket: "cursomryuri.firebasestorage.app",
+  messagingSenderId: "62132702824",
+  appId: "1:62132702824:web:fb9325309b90125765f5dd"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+async function contarSlots() {
+  try {
+    const snap = await db.collection('imagens').get();
+    document.getElementById('cnt-slots').textContent = snap.size;
+  } catch(e) {}
+}
+contarSlots();
+
+async function baixarAleatorio() {
+  const status = document.getElementById('dl-status');
+  status.textContent = 'Buscando slots...';
+  status.className = 'status';
+
+  try {
+    const snap = await db.collection('imagens').get();
+    if (snap.empty) {
+      status.textContent = 'Nenhum slot disponível!';
+      status.className = 'status err';
+      return;
+    }
+
+    const docs = [];
+    snap.forEach(doc => docs.push(doc));
+    const doc = docs[Math.floor(Math.random() * docs.length)];
+    const dados = doc.data();
+    const fotos = dados.fotos || [];
+
+    if (!fotos.length) {
+      await db.collection('imagens').doc(doc.id).delete();
+      status.textContent = 'Slot vazio, removido. Tente novamente.';
+      status.className = 'status err';
+      contarSlots();
+      return;
+    }
+
+    const ok = confirm('Deseja baixar ' + fotos.length + ' foto(s) do slot ' + doc.id + '?');
+    if (!ok) {
+      status.textContent = 'Download cancelado.';
+      status.className = 'status';
+      return;
+    }
+
+    status.textContent = 'Preparando ZIP com ' + fotos.length + ' foto(s)...';
+    status.className = 'status ok';
+
+    const zip = new JSZip();
+    const folder = zip.folder(doc.id);
+    let baixadas = 0;
+
+    for (let i = 0; i < fotos.length; i++) {
+      try {
+        const response = await fetch(fotos[i].url);
+        const blob = await response.blob();
+        const ext = fotos[i].name.split('.').pop() || 'jpg';
+        folder.file('foto_' + (i + 1) + '.' + ext, blob);
+        baixadas++;
+        status.textContent = 'Baixando ' + baixadas + '/' + fotos.length + '...';
+      } catch(e) {}
+    }
+
+    status.textContent = 'Gerando ZIP...';
+    const content = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(content);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = doc.id + '.zip';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    await db.collection('imagens').doc(doc.id).delete();
+    status.textContent = fotos.length + ' foto(s) baixada(s) e slot removido!';
+    status.className = 'status ok';
+    contarSlots();
+
+  } catch(e) {
+    status.textContent = 'Erro: ' + e.message;
+    status.className = 'status err';
+  }
+}
+
+function mostrarSecao(secao) {
+  ['download','hashtags','bio'].forEach(s => {
+    document.getElementById('secao-'+s).style.display = s===secao ? 'block' : 'none';
+  });
+}
+
+const API_KEY = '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';
+const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL = 'llama-3.3-70b-versatile';
+
+const estilos = ['minimalista','energética','misteriosa','engraçada','romântica','fitness','gamer','artística','sombria','kawaii','dark academia','cottagecore','vaporwave','Y2K','vintage','luxuosa','rebelde','espiritual','nerd','aesthetic','boho','streetwear','cyberpunk','retro','futurista'];
+const moods = ['feliz','melancólica','motivada','sonhadora','ousada','calma','intensa','nostálgica','confiante','misteriosa','divertida','séria','apaixonada','livre','corajosa'];
+const temasBio = ['amizade','viagem','música','livros','comida','natureza','cidade','arte','moda','tecnologia','esporte','cinema','animais','estudos','trabalho','família','amor','solidão','cresimento','sonhos'];
+const emojis = ['✨','🔥','💫','🌙','⚡','💜','🖤','🤍','🌸','🦋','🎵','🎮','📚','🎨','💎','🌟','❤️‍🔥','🫶','💭','🌊','🍃','☄️','🎪','🪐','🕊️','🔮','🌈'];
+const temasHT = ['viral','trending','lifestyle','fashion','fitness','food','travel','music','art','tech','gaming','comedy','motivation','beauty','pets','nature','urban','street','luxury','indie','cinema','dance','sports','books','anime','kpop','rap','rock','electronic','reggae','funk','sertanejo','pagode','trap','drill','pop','rnb','soul','jazz','classical','lofi','chill','dark','light','neon','pastel','grunge','punk','boho','minimal','maximal'];
+const prefixos = ['the','my','your','our','real','true','best','top','new','old','wild','free','dark','light','deep','high','low','fast','slow','big','small','cute','hot','cool','epic','mega','ultra','super','hyper','nano','micro','macro','exo','neo','retro','post','pre','anti','pro','semi','multi','mono','poly','uni','bi','tri','hex','oct','dec','cent','kilo','mega','giga','tera'];
+const sufixos = ['vibes','life','world','zone','mode','era','wave','mood','flow','glow','style','core','gang','squad','crew','fam','club','army','nation','empire','kingdom','realm','space','time','day','night','dawn','dusk','dream','hope','wish','goal','path','journey','trip','ride','run','fly','jump','leap','dive','swim','surf','skate','drive','soar','rise','fall','break','build','create','make','fix','heal','love','live','laugh','sing','dance','play','work','rest','sleep','wake','start','stop','go','come','stay','leave','find','lose','keep','give','take','win','fail','try','never','always','forever','sometimes','often','rarely','usually','weirdly','strangely','beautifully','perfectly','roughly','smoothly','quickly','slowly','hardly','softly','loudly','quietly','brightly','darkly','lightly','heavily'];
+
+async function chamarIA(prompt) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + API_KEY
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.9,
+      max_tokens: 200
+    })
+  });
+  const data = await res.json();
+  return data.choices[0].message.content.trim();
+}
+
+async function gerarHashtags() {
+  const box = document.getElementById('hashtag-result');
+  const st = document.getElementById('hashtag-status');
+  box.style.display = 'block';
+  box.textContent = 'Gerando...';
+  st.style.display = 'none';
+
+  const tema = temasHT[Math.floor(Math.random() * temasHT.length)];
+  const p = prefixos[Math.floor(Math.random() * prefixos.length)];
+  const s = sufixos[Math.floor(Math.random() * sufixos.length)];
+
+  try {
+    const texto = await chamarIA('Crie 3 hashtags únicas e criativas para TikTok/Instagram sobre ' + tema + '. Combine palavras de formas inesperadas. Não use #fyp nem #viral. Inclua pelo menos uma hashtag inventada como #' + p + s + '. Responda só as 3 hashtags separadas por espaço.');
+    box.textContent = texto;
+    st.style.display = 'block';
+    navigator.clipboard.writeText(texto).then(() => { st.textContent = 'Copiado!'; }).catch(() => { st.textContent = 'Copie manualmente (Ctrl+C).'; });
+  } catch(e) {
+    box.textContent = 'Erro ao gerar: ' + e.message;
+  }
+}
+
+async function gerarBio() {
+  const box = document.getElementById('bio-result');
+  const st = document.getElementById('bio-status');
+  box.style.display = 'block';
+  box.textContent = 'Gerando...';
+  st.style.display = 'none';
+
+  const estilo = estilos[Math.floor(Math.random() * estilos.length)];
+  const mood = moods[Math.floor(Math.random() * moods.length)];
+  const tema = temasBio[Math.floor(Math.random() * temasBio.length)];
+  const e1 = emojis[Math.floor(Math.random() * emojis.length)];
+  const e2 = emojis[Math.floor(Math.random() * emojis.length)];
+  const e3 = emojis[Math.floor(Math.random() * emojis.length)];
+
+  try {
+    const texto = await chamarIA('Escreva UMA bio de Instagram/TikTok. Regras: máximo 80 caracteres, use 2 a 3 emojis, seja original. Estilo: ' + estilo + '. Humor: ' + mood + '. Tema: ' + tema + '. Emojis sugeridos: ' + e1 + e2 + e3 + '. Não explique, responda só a bio.');
+    box.textContent = texto;
+    st.style.display = 'block';
+    navigator.clipboard.writeText(texto).then(() => { st.textContent = 'Copiado!'; }).catch(() => { st.textContent = 'Copie manualmente (Ctrl+C).'; });
+  } catch(e) {
+    box.textContent = 'Erro ao gerar: ' + e.message;
+  }
+}
+</script>
+</body>
+</html>
